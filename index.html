@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101426" />
+    <meta
+      name="description"
+      content="Find your next favorite meal with HomeChef — a cozy collection of recipes for every kind of cook."
+    />
+    <title>HomeChef — Find your next favorite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="HomeChef home">
+          <span class="brand-mark" aria-hidden="true">♨</span>
+          <span>home<span class="brand-accent">chef</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#recipes">Recipes</a>
+          <a class="nav-link" href="#about">Our kitchen</a>
+        </nav>
+        <button class="saved-nav" id="saved-nav" type="button" aria-pressed="false">
+          <span aria-hidden="true">♡</span>
+          <span>Saved</span>
+          <span class="saved-count" id="saved-count">0</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="about">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A little inspiration for your table</p>
+            <h1>Good food.<br /><span>Good mood.</span></h1>
+            <p class="hero-description">
+              Discover feel-good recipes, simple ideas, and new favorites to make any day taste a little better.
+            </p>
+            <a class="hero-cta" href="#recipes">Explore recipes <span aria-hidden="true">↓</span></a>
+            <div class="hero-note">
+              <span class="note-sparkle" aria-hidden="true">✦</span>
+              <span>Something delicious is<br />always around the corner.</span>
+            </div>
+          </div>
+          <div class="hero-art" role="img" aria-label="Fresh pineapple and ingredients on a kitchen counter">
+            <div class="hero-image"></div>
+            <div class="hero-image-shade"></div>
+            <div class="hero-art-label">
+              <span class="label-icon" aria-hidden="true">✳</span>
+              <span><strong>Made for real life</strong><small>Everyday recipes, extra special</small></span>
+            </div>
+            <div class="hero-sticker" aria-hidden="true"><span>COOK</span><strong>with<br />joy</strong><span>✦ &nbsp; EAT WELL &nbsp; ✦</span></div>
+          </div>
+          <div class="hero-bottom-line" aria-hidden="true"></div>
+        </section>
+
+        <section class="recipe-section" id="recipes">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE GOOD STUFF</p>
+              <h2>Find your next <span>favorite.</span></h2>
+            </div>
+            <button class="surprise-button" id="surprise-button" type="button">
+              <span aria-hidden="true">✦</span> Surprise me
+            </button>
+          </div>
+
+          <div class="recipe-layout">
+            <aside class="filter-panel" aria-label="Recipe filters">
+              <div class="filter-title-row">
+                <h3>Categories</h3>
+                <button class="clear-filter" id="clear-filter" type="button">Clear</button>
+              </div>
+              <div class="category-list" id="category-list" role="group" aria-label="Filter by category"></div>
+              <div class="sidebar-tip">
+                <span class="tip-icon" aria-hidden="true">✦</span>
+                <p><strong>A note from our kitchen</strong><br />The best ingredient is always a little curiosity.</p>
+              </div>
+            </aside>
+
+            <div class="recipe-content">
+              <div class="toolbar">
+                <label class="search-box">
+                  <span class="search-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Search recipes</span>
+                  <input id="search-input" type="search" placeholder="Search recipes and more..." autocomplete="off" />
+                  <kbd class="search-shortcut">⌘ K</kbd>
+                </label>
+                <label class="sort-control">
+                  <span class="visually-hidden">Sort recipes</span>
+                  <select id="sort-select">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="name">Sort by: Name</option>
+                    <option value="quickest">Sort by: Quickest</option>
+                  </select>
+                </label>
+              </div>
+              <div class="results-meta">
+                <p id="results-count" aria-live="polite"></p>
+                <button class="mobile-filter" id="mobile-filter" type="button" aria-expanded="false">
+                  <span aria-hidden="true">☷</span> Categories
+                </button>
+              </div>
+              <div class="recipe-grid" id="recipe-grid"></div>
+              <div class="empty-state" id="empty-state" hidden>
+                <span aria-hidden="true">🥄</span>
+                <h3>No recipes on the menu</h3>
+                <p>Try another search or clear your filters to see everything.</p>
+                <button class="hero-cta" id="empty-clear" type="button">Show all recipes</button>
+              </div>
+              <div class="more-recipes">
+                <span class="more-rule"></span>
+                <span>Made with a little love</span>
+                <span class="more-rule"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a class="brand footer-brand" href="#" aria-label="HomeChef home">
+          <span class="brand-mark" aria-hidden="true">♨</span>
+          <span>home<span class="brand-accent">chef</span></span>
+        </a>
+        <p>Good things happen around the table.</p>
+        <span class="footer-copyright">© 2025 HomeChef · Made with care</span>
+      </footer>
+    </div>
+
+    <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Close recipe">×</button>
+      <div class="dialog-image" id="dialog-image"></div>
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialog-category"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="dialog-stats" id="dialog-stats"></div>
+        <div class="ingredients-heading">
+          <h3>What you'll need</h3>
+          <div class="serving-control" aria-label="Adjust servings">
+            <button id="servings-minus" type="button" aria-label="Decrease servings">−</button>
+            <span><b id="serving-count">2</b> servings</span>
+            <button id="servings-plus" type="button" aria-label="Increase servings">+</button>
+          </div>
+        </div>
+        <ul class="ingredient-list" id="ingredient-list"></ul>
+        <p class="dialog-footnote"><span aria-hidden="true">✦</span> A simple recipe, made a little more special.</p>
+      </div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
